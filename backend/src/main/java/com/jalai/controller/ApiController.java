@@ -1,7 +1,7 @@
 package com.jalai.controller;
 import com.fasterxml.jackson.databind.*; import com.jalai.entity.*; import com.jalai.repository.*;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import jakarta.validation.constraints.*; import org.springframework.beans.factory.annotation.Value; import org.springframework.http.*; import org.springframework.web.bind.annotation.*; import org.springframework.web.client.*; import org.springframework.web.server.ResponseStatusException; import org.springframework.web.util.DefaultUriBuilderFactory;
+import jakarta.validation.Valid; import jakarta.validation.constraints.*; import org.springframework.beans.factory.annotation.Value; import org.springframework.http.*; import org.springframework.web.bind.annotation.*; import org.springframework.web.client.*; import org.springframework.web.server.ResponseStatusException; import org.springframework.web.util.DefaultUriBuilderFactory;
 import java.time.Instant; import java.util.*;
 @RestController @RequestMapping("/api") public class ApiController {
  private final ZoneRepository zones; private final PipelineRepository pipes; private final SensorReadingRepository readings; private final PredictionRepository predictions; private final AlertRepository alerts; private final DemandForecastRepository forecasts; private final RestClient ml; private final ObjectMapper mapper;
