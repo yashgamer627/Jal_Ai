@@ -18,7 +18,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/app/ml-service \
     JAVA_TOOL_OPTIONS="-Xms48m -Xmx160m -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=32m"
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends openjdk-17-jre-headless \
+    && apt-get install -y --no-install-recommends openjdk-21-jre \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY ml-service/requirements-hosted.txt /tmp/requirements.txt
@@ -31,3 +31,4 @@ COPY --from=java-build /src/backend/target/jalai-backend-1.0.0.jar /app/backend.
 COPY scripts/start-hosted.sh /app/start-hosted.sh
 EXPOSE 8080
 CMD ["sh", "/app/start-hosted.sh"]
+
