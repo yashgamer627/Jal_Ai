@@ -18,7 +18,7 @@ See [architecture](docs/ARCHITECTURE.md), [dataset assumptions](docs/DATASET.md)
 
 ## Free online deployment
 
-For a free Render Docker service with a free Aiven MySQL database, follow [the hosting setup](docs/FREE_HOSTING.md). The first image build trains the synthetic models. Render's free service sleeps when idle.
+For a free Render Docker service, follow [the hosting setup](docs/FREE_HOSTING.md). The first image build trains the synthetic models. The hosted demo uses temporary in-memory storage and resets when the service sleeps or restarts.
 
 ## Requirements
 
