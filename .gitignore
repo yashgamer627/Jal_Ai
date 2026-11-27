@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+ml-service/data/*.csv
+ml-service/models/*.joblib
+ml-service/reports/*.png
+ml-service/reports/*.json
+backend/target/
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,7 @@
+# Synthetic dataset
+
+JalAI uses a deterministic synthetic generator (`ml-service/training/generate_dataset.py`, seed 2027), not an obtained municipal dataset. It creates 20,000 15-minute readings across five zones, twenty pipelines, and Jan–Oct 2026, plus daily demand per zone from Jan 2025 through Oct 2026. Units are bar, L/min, liters, Celsius, years, and UTC-like timestamps. Pressure/flow are driven by zone, age and time of day with noise; leakage is a latent scenario that influences several noisy operational signals and is then assigned with a noisy probabilistic label. Anomaly events are generated separately. A small number of sensor values are missing.
+
+Columns are timestamp, zone_id, pipeline_id, pressure_bar, inlet_flow_lpm, outlet_flow_lpm, consumption_liters, temperature_celsius, pipeline_age_years, historical_pressure_bar, historical_flow_lpm, leakage_label and anomaly_label. Daily demand contains date, zone_id, demand_liters and temperature_celsius. `anomaly_label` is never used to fit Isolation Forest. Class proportions are calculated from the generated CSV and stored in `ml-service/reports/metrics.json` after training; they are not claimed before execution.
+
+The simulated data encodes chosen assumptions and does not model hydraulic topology, pressure transients, sensor calibration, season-specific municipal policies or real leak investigations. Therefore model metrics measure only performance against this synthetic generator, not expected municipal performance. Never describe these rows as actual sensor telemetry.
