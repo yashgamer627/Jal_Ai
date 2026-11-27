@@ -1,4 +1,4 @@
-# JalAI â€” Water Distribution Monitoring Prototype
+# JalAI — Water Distribution Monitoring Prototype
 
 JalAI is a locally runnable academic decision-support application for exploring simulated municipal water network readings. It combines a Java 17 / Spring Boot backend, Python / scikit-learn model service, MySQL persistence, and a responsive JavaScript dashboard. It is not certified infrastructure software; data is synthetic and no physical sensor or valve is connected.
 
@@ -33,7 +33,7 @@ Push-Location ml-service/training
 Pop-Location
 ```
 
-Or run `.scriptssetup.ps1` to do those steps together. Create/configure MySQL:
+Or run `scripts/setup.ps1` to do those steps together. Create/configure MySQL:
 
 ```powershell
 mysql -u root -p -e "SOURCE database/schema.sql"
@@ -75,7 +75,7 @@ ML tests: `Set-Location ml-service; ./.venv/Scripts/python.exe -m pytest`. Java 
 
 ## Limitations and next steps
 
-Synthetic distributions cannot establish field generalization. The demonstration manual form uses a stated historical baseline; production inputs need actual per-pipeline history. Model artifacts are local files and Java's `ddl-auto=update` is for a student prototype, not migration management. Further work should validate on documented operational data, calibrate thresholds with utility operators, add authenticated roles, persist forecast rows, strengthen integration tests, and package a Maven Wrapper.
+Synthetic distributions cannot establish field generalization. The demonstration manual form uses a stated historical baseline; production inputs need actual per-pipeline history. Model artifacts are local files and Java's `ddl-auto=update` is for a student prototype, not migration management. Further work should validate on documented operational data, calibrate thresholds with utility operators, add authenticated roles, add historical demand overlays, strengthen integration tests, and package a Maven Wrapper.
 
 ## GitHub description
 
