@@ -16,6 +16,10 @@ JalAI is a locally runnable academic decision-support application for exploring 
 
 See [architecture](docs/ARCHITECTURE.md), [dataset assumptions](docs/DATASET.md), [ML details](docs/ML_EXPLANATION.md) and [API reference](docs/API_DOCUMENTATION.md). The synthetic generator uses seed 2027. Training reports are generated locally at `ml-service/reports/metrics.json`; no results are claimed in this repository until a local training run writes them.
 
+## Free online deployment
+
+For a free Render Docker service with a free Aiven MySQL database, follow [the hosting setup](docs/FREE_HOSTING.md). The first image build trains the synthetic models. Render's free service sleeps when idle.
+
 ## Requirements
 
 Windows 10/11, Python 3.11, JDK 17, Maven 3.8+, and MySQL 8. Chart.js and the optional font are fetched from CDNs by the dashboard. Environment variables can configure DB connection: `DB_URL`, `DB_USER`, `DB_PASSWORD`, `ML_SERVICE_URL`. Defaults use a local database user `jalai` and password `change-me`; configure a local account and never commit credentials. `.env.example` documents names but Spring does not automatically load `.env`.
