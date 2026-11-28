@@ -1,5 +1,7 @@
 # JalAI interview guide
 
+Follow the staged [placement learning path](PLACEMENT_LEARNING_PATH.md) before attempting the question bank. For local development the app uses MySQL; the public free Render demo activates an in-memory H2 profile, so its demo records reset when the instance sleeps or restarts.
+
 ## 30-second introduction
 
 “JalAI is a local academic prototype for water distribution monitoring. I created a reproducible synthetic dataset, trained and compared three leakage classifiers, added Isolation Forest anomaly scoring and seven-day demand forecasting, and served the models through FastAPI. A Spring Boot and MySQL application records readings, predictions and advisory alerts, while a JavaScript dashboard lets a reviewer inspect the results. The data is synthetic, so the project demonstrates the workflow rather than claiming utility-grade accuracy.”
@@ -46,7 +48,7 @@ Preprocessing is fit only on the chronological training subset. The classifier's
 28. **What are the risk bands?** LOW below 35, MEDIUM 35–59.99, HIGH 60–79.99, CRITICAL 80 and above.
 29. **What is Isolation Forest?** An unsupervised method that isolates observations with random feature splits; unusual points need fewer splits.
 30. **Does anomaly mean leak?** No. It means a reading looks unusual and should be checked.
-31. **Are anomaly labels used for training?** No. Isolation Forest fits the features without the generated anomaly label.
+31. **Are anomaly labels used for training or evaluation?** No. Isolation Forest fits the features without the generated anomaly label, and the current training script does not report supervised anomaly precision, recall, F1 or accuracy.
 32. **What demand models are compared?** Linear Regression and Random Forest Regressor per zone.
 33. **What are demand features?** Prior-day demand, prior seven-day rolling mean, weekday, month, temperature and weekend flag.
 34. **How is demand validation split?** Chronologically, with the earliest 80% for training and the later 20% for evaluation.
@@ -84,3 +86,4 @@ Preprocessing is fit only on the chronological training subset. The classifier's
 3. **Day 3:** Run FastAPI, inspect OpenAPI docs, test normal and abnormal request payloads, and explain HTTP 503 behavior.
 4. **Day 4:** Configure MySQL and Java 17; run Spring, follow one reading from REST request through DB and ML client; transition an alert.
 5. **Day 5:** Demonstrate dashboard scenarios, review actual metric JSON, explain limitations, then change one threshold/model parameter and retrain.
+

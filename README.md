@@ -14,7 +14,9 @@ JalAI is a locally runnable academic decision-support application for exploring 
 
 ## Architecture and workflow
 
-See [architecture](docs/ARCHITECTURE.md), [dataset assumptions](docs/DATASET.md), [ML details](docs/ML_EXPLANATION.md) and [API reference](docs/API_DOCUMENTATION.md). The synthetic generator uses seed 2027. Training reports are generated locally at `ml-service/reports/metrics.json`; no results are claimed in this repository until a local training run writes them.
+See [architecture](docs/ARCHITECTURE.md), [dataset assumptions](docs/DATASET.md), [ML details](docs/ML_EXPLANATION.md) and [API reference](docs/API_DOCUMENTATION.md). The synthetic generator uses seed 2027. Training writes `ml-service/reports/metrics.json` during local setup or the hosted Docker image build. Quote metrics only from a real run, and identify them as synthetic holdout results.
+
+For a structured placement-interview course, see the [JalAI learning path](docs/PLACEMENT_LEARNING_PATH.md) and [interview guide](docs/INTERVIEW_GUIDE.md).
 
 ## Free online deployment
 
